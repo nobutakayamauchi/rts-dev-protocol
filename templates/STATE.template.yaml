@@ -1,4 +1,5 @@
 schema_version: '1.0'
+draft_revision: '1.1-draft'
 status: DRAFT
 
 execution:
@@ -7,8 +8,8 @@ execution:
   project_spec_version: '0.1'
   ai_profile_id: REPLACE_ME
   ai_profile_version: REPLACE_ME
-  base_commit: REPLACE_WITH_40_CHAR_COMMIT
-  current_commit: REPLACE_WITH_40_CHAR_COMMIT
+  base_commit: null
+  current_commit: null
   phase: INTAKE
   state: BLOCKED
 
@@ -22,6 +23,8 @@ completed: []
 failed: []
 blocked:
   - code: HUMAN_SPEC_LOCK_REQUIRED
+    evidence: []
+  - code: ROLLBACK_UNVERIFIED
     evidence: []
 
 claims:
@@ -48,8 +51,10 @@ usage:
   loaded_skills: []
 
 rollback:
-  available: true
-  commit: REPLACE_WITH_40_CHAR_COMMIT
+  # Set true only after T05 verifies the pinned base and recovery path.
+  available: false
+  commit: null
+  evidence: []
   instructions: revert_bounded_commit_or_close_unmerged_pr
 
 next_action:

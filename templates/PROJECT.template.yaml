@@ -1,11 +1,12 @@
 schema_version: '1.0'
+draft_revision: '1.1-draft'
 status: DRAFT
 
 project:
   id: REPLACE_ME
   name: REPLACE_ME
   repository: owner/repository
-  repository_class: product
+  repository_class: null  # Resolve to the same class as the repository adapter before lock.
   purpose: 'Describe one input -> processing -> output transformation.'
   owner: human
 
@@ -42,7 +43,7 @@ scope:
     - secrets
     - signed_history
   maximum_changed_files: 3
-  active_slice_limit: 1
+  maximum_active_slice_count: 1
 
 human_gates:
   specification_lock: true
@@ -54,7 +55,7 @@ human_gates:
 
 rollback:
   required_before_change: true
-  base_commit: REPLACE_WITH_40_CHAR_COMMIT
+  base_commit: null
   method: revert_bounded_commit_or_pr
 
 ai:

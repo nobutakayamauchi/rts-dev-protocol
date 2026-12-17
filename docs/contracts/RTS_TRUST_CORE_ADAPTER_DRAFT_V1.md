@@ -7,7 +7,7 @@ Current action in RTS: NONE
 
 ## 1. Position
 
-RTS is one of the systems developed under the RTS Development Kernel, but it is not an ordinary rollout target and does not adopt the Kernel as a runtime dependency.
+RTS is a possible future development target. Its operation and reconstruction must remain independent of the Kernel.
 
 The connection is a thin development-time repository adapter:
 
@@ -51,7 +51,7 @@ The Kernel must not create RTS authority, canonicalize its own output, or change
 
 ## 4. Current prerequisite block
 
-Current RTS Shape Up order records:
+The August 2026 draft recorded this historical sequence. Recheck the RTS evidence independently before considering Gate A.
 
 ```text
 Stage 1  Measure and map                                  COMPLETE
@@ -63,39 +63,7 @@ The adapter concerns Stage 3-style development entry behavior. It remains blocke
 
 ## 5. Proposed local adapter shape
 
-Illustrative only; exact RTS paths require Stage 2 findings.
-
-```yaml
-kernel:
-  version: "1.0"
-  commit: "<fixed-kernel-commit>"
-repository:
-  name: "nobutakayamauchi/RTS"
-  class: "TRUST_CORE"
-  base_commit: "<fixed-rts-base-commit>"
-permissions:
-  allowed:
-    - inspect
-    - classify
-    - propose
-    - validate
-    - test_on_isolated_branch
-  prohibited:
-    - direct_default_branch_write
-    - canonical_write_from_adapter
-    - self_approval
-    - signed_history_rewrite
-    - freezer_approval_manufacture
-    - authority_expansion
-required_evidence:
-  - exact_diff
-  - deterministic_test_results
-  - signed_history_byte_invariance
-  - checkpoint_byte_invariance
-  - rollback_point
-  - uncertainty_report
-  - separate_human_approval
-```
+Keep this proposal uninstantiated. A future reviewer would use the [repository adapter template](../../templates/REPOSITORY_ADAPTER.template.yaml), the [class policy](../policies/REPOSITORY_CLASS_POLICY_V1.yaml) and the local RTS rules. Resolve `repository.full_name`, both commit pins, the class `TRUST_CORE`, protection level 6 and every mandatory override. Exact paths depend on the Stage 2 findings. An example or template grants no authority.
 
 ## 6. Required preconditions
 
@@ -131,7 +99,7 @@ A future adapter proposal must prove:
 2. Changing an AI/tool adapter does not change RTS authority.
 3. Missing or mismatched Kernel/adapter versions fail closed.
 4. Required input and evidence hashes are checked.
-5. Signed history, checkpoints, and protected records remain byte-for-byte unchanged unless a separately authorized task explicitly targets them.
+5. Signed history, checkpoints, and protected records remain byte-for-byte unchanged throughout this proposal.
 6. No runtime, deployment, publication, payment, customer, or external action is introduced.
 7. No automatic FREEZER, assessment, preflight, approval, or canonical record is manufactured.
 8. The entire proposal can be rolled back through one bounded reviewed operation.
@@ -144,7 +112,7 @@ A future adapter proposal must prove:
 - Do not add automatic cross-repository synchronization.
 - Do not add provider-specific canonical fields.
 - Do not make HTML canonical.
-- Do not rewrite signed history to reference the Kernel.
+- Do not rewrite signed or append-only history.
 - Do not allow the adapter to approve, merge, deploy, or expand authority.
 
 ## 10. Current state

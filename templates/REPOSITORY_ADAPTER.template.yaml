@@ -1,4 +1,5 @@
 schema_version: "1.0"
+draft_revision: "1.1-draft"
 adapter_contract: "RTS-DEV-KERNEL-ADAPTER-V1"
 status: "DRAFT_INSTANCE"
 
@@ -7,12 +8,13 @@ kernel:
   commit: "<fixed-kernel-commit>"
   architecture: "docs/architecture/RTS_DEVELOPMENT_KERNEL_V1.md"
   constitution: "docs/contracts/DEVELOPMENT_KERNEL_CORE_CONSTITUTION_V1.md"
+  class_policy: "docs/policies/REPOSITORY_CLASS_POLICY_V1.yaml"
 
 repository:
   full_name: "<owner/repository>"
-  class: "SANDBOX|COMPONENT|PRODUCT|RUNTIME|GOVERNANCE|TRUST_CORE"
-  protection_level: 0
-  base_commit: "<fixed-repository-base-commit>"
+  class: null
+  protection_level: null
+  base_commit: null
   default_branch: "<branch>"
   runtime_independent_of_kernel: true
 
@@ -31,6 +33,9 @@ permissions:
     - "direct_default_branch_write"
     - "automatic_merge"
     - "automatic_deploy"
+    - "automatic_publication"
+    - "automatic_external_contact"
+    - "automatic_payment_or_contract"
     - "self_approval"
     - "authority_expansion"
     - "signed_history_rewrite"
@@ -84,9 +89,15 @@ rollback:
 fail_closed_when:
   - "kernel commit is missing or does not match"
   - "repository base commit is missing or does not match"
-  - "repository class or protection level is unresolved"
+  - "class is unknown, differs from PROJECT or has the wrong policy protection level"
+  - "TRUST_CORE overrides are disabled, incomplete or weakened for a TRUST_CORE repository"
+  - "a TRUST_CORE proposal lacks its separate human authorization"
+  - "the local contract weakens any class, adapter or repository restriction"
+  - "test inheritance is unresolved or required tests are omitted"
+  - "a change lacks a verified rollback at the shared base commit"
   - "local contract is missing or invalid"
   - "requested operation is not explicitly allowed"
   - "required evidence is missing"
   - "human approval is missing or mismatched"
-  - "adapter compatibility is UNTESTED or RED for requested material role"
+  - "compatibility is missing, unknown, UNTESTED or RED for the requested role"
+  - "the requested role lacks human approval or exceeds its restrictions"

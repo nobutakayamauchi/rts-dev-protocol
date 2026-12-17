@@ -4,6 +4,8 @@ Status: DESIGN DIRECTION APPROVED / IMPLEMENTATION DRAFT
 Decision date: 2026-08-04  
 Authority: development architecture only; repository merge remains human-gated
 
+The design decision below is distinct from adoption. Draft revision `1.1-draft` and the [pilot review](../NEXT.md) remain open. Local repository restrictions still apply.
+
 ## 1. Decision
 
 The RTS ecosystem uses two independent foundational cores.
@@ -116,16 +118,16 @@ An adapter may restrict authority. It may never expand authority beyond the Kern
 
 ### Development-time dependency
 
-A repository may pin a reviewed Kernel version or commit while being developed.
+A participating repository needs its own explicit approval and a reviewed, fixed Kernel commit. Record the version alongside that commit. The separate RTS prerequisites still apply.
 
 ### Runtime independence
 
-The built or governed repository must not require the Kernel repository, an HTML view, a model provider, or RTS-AGE merely to run, inspect history, or reconstruct decisions unless a separately approved product requirement explicitly says otherwise.
+Keep operation, history inspection and reconstruction independent of the Kernel, HTML, a model provider and RTS-AGE. A separately approved product feature may use such services. That exception never applies to RTS reconstruction or operation.
 
 ### RTS special rule
 
 ```text
-Development time: RTS may use the Kernel to prepare and verify proposals.
+Development time: RTS proposal blocked pending prerequisites and Gate A.
 Operation/reconstruction time: RTS must remain independently usable.
 ```
 
@@ -174,33 +176,7 @@ Stable inputs and outputs are preferred over provider-specific prompts or user i
 
 ## 7. Repository connection
 
-Each connected repository receives only a thin local adapter such as:
-
-```yaml
-kernel:
-  version: "1.0"
-  commit: "<fixed-commit>"
-repository:
-  name: "RTS"
-  class: "TRUST_CORE"
-permissions:
-  allowed:
-    - inspect
-    - propose
-    - validate
-    - test_on_isolated_branch
-  prohibited:
-    - direct_default_branch_write
-    - self_approval
-    - signed_history_rewrite
-    - authority_expansion
-required_evidence:
-  - diff
-  - test_results
-  - rollback_point
-  - uncertainty_report
-  - human_approval
-```
+Use the [repository adapter template](../../templates/REPOSITORY_ADAPTER.template.yaml) with the [class policy](../policies/REPOSITORY_CLASS_POLICY_V1.yaml). Resolve the local class, level, protected paths, permissions, pinned commits and rollback first. The [separate RTS proposal](../contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md) is blocked.
 
 The central Kernel is not copied wholesale into each repository. Local product behavior and authority remain local.
 
@@ -229,7 +205,7 @@ The following must be replaceable without rewriting project purpose or evidence 
 - human-readable renderer;
 - downstream product implementation.
 
-Replacement occurs by changing an adapter/profile and passing compatibility tests. It does not silently change authority, minimum success, or canonical history.
+Replacement requires a pinned adapter or profile, matching compatibility evidence and a human role decision. Preserve the existing authority, minimum success and canonical history.
 
 ## 10. Adoption sequence
 
@@ -255,8 +231,8 @@ RTS_REMAINS_TRUST_AND_RECONSTRUCTION_CORE
 DEVELOPMENT_KERNEL_BECOMES_DEVELOPMENT_FOUNDATION
 RTS_AGE_CLASSIFIED_AS_REPLACEABLE_EXECUTION_ENGINE
 ADAPTER_BASED_SOFTWARE_REPLACEMENT_REQUIRED
-BUILD_TIME_CONNECTION_ALLOWED
-RTS_RUNTIME_DEPENDENCY_PROHIBITED_BY_DEFAULT
+RTS_PROPOSAL_BLOCKED_PENDING_PREREQUISITES_AND_GATE_A
+RTS_RUNTIME_AND_RECONSTRUCTION_DEPENDENCY_PROHIBITED
 SELF_DEVELOPMENT_ALLOWED
 SELF_APPROVAL_PROHIBITED
 RTS_REPOSITORY_UNCHANGED

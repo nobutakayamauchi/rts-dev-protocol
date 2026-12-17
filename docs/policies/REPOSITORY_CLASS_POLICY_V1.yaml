@@ -1,4 +1,5 @@
 schema_version: "1.0"
+draft_revision: "1.1-draft"
 policy_id: "RTS-DEV-KERNEL-REPOSITORY-CLASS-V1"
 status: "IMPLEMENTATION_DRAFT"
 
@@ -7,6 +8,13 @@ principles:
   - "All material merges remain human-gated."
   - "Higher-protection classes require stricter evidence and smaller change slices."
   - "No class authorizes signed-history rewrite or secret disclosure."
+
+test_inheritance:
+  - "Before lock, resolve the class and change scope, then apply the strictest class, project and local test requirements."
+  - "Set H01.required and its membership in required_human_test_ids together. Require both for every applicable human_operational_test."
+  - "If no operational test applies, record the reason. Human review, merge and authority decisions remain separate."
+  - "RUNTIME requires a fail-closed test (T03) and a separate rollback rehearsal (T06) for material changes."
+  - "Block when applicability, materiality, class, level or any required evidence is unresolved or inconsistent."
 
 classes:
   SANDBOX:

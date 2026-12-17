@@ -1,100 +1,68 @@
 # rts-dev-protocol
 
-RTS Development Kernel: the vendor-neutral development foundation for RTS, RTS-AGE, ecosystem components, and derived software.
+Structure-first development protocol for AI-operable business systems, with commander, meter, and modular split-ready architecture.
 
-Status: DEVELOPMENT KERNEL / IMPLEMENTATION DRAFT / HUMAN-GATED
+Status: PARTS / DEV-PROTOCOL / MINIMUM ALIVE
 
-## Position
+rts-dev-protocol is the development protocol shelf for the RTS ecosystem.
 
-The RTS ecosystem has two independent foundational cores:
+It holds reusable development rules, AI implementation contracts, PR hygiene notes, review checklists, and repository rescue procedures.
 
-- **RTS Trust Core** — decisions, authority, evidence, transitions, checkpoints, and reconstruction.
-- **RTS Development Kernel** — development constitution, work/state/test/evidence contracts, adapters, model migration, and repository protection classes.
+It is not RTS core.
 
-This repository is the home of the Development Kernel.
+It is not RTS-AGE.
 
-It is not RTS core.  
-It is not RTS-AGE.  
-It is not a runtime implementation or product repository.
+It is not a runtime implementation repository.
 
-RTS-AGE may later execute approved Kernel contracts. AI models, coding agents, tools, and execution engines remain replaceable through adapters.
+It is not a product repository.
 
-## Architecture
+## Purpose
 
-```text
-Human purpose / approval
-          |
-RTS Development Kernel
-          |
- AI / Tool / Repository adapters
-          |
-        RTS-AGE
-          |
-    Human authority gate
-          |
-RTS / components / products
-```
-
-RTS may be developed under the Kernel, but RTS must remain independently operable and reconstructable without this repository, RTS-AGE, a provider, an adapter, or an HTML view.
-
-## Core entry points
-
-- Architecture: `docs/architecture/RTS_DEVELOPMENT_KERNEL_V1.md`
-- Core Constitution: `docs/contracts/DEVELOPMENT_KERNEL_CORE_CONSTITUTION_V1.md`
-- Adapter Contract: `docs/contracts/ADAPTER_CONTRACT_V1.yaml`
-- Human Authority: `docs/contracts/HUMAN_AUTHORITY_CONTRACT_V1.md`
-- Repository Classes: `docs/policies/REPOSITORY_CLASS_POLICY_V1.yaml`
-- Model Migration: `docs/policies/MODEL_MIGRATION_POLICY_V1.yaml`
-- RTS TRUST_CORE Adapter Draft: `docs/contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md`
-- Protocol Inventory: `docs/inventory/dev_protocol_inventory.md`
-
-## Stable responsibilities
+The purpose of this repository is to keep development procedure material separate from product, runtime, protocol, and component repositories.
 
 Use this repository for:
 
-- invariant development rules;
-- bounded work and state contracts;
-- test and evidence requirements;
-- AI/tool/repository adapter contracts;
-- model and software replacement procedures;
-- repository classification and protection rules;
-- human approval boundaries;
-- rollback-cheap and reconstructable development procedures;
-- non-authoritative, read-only presentation views.
+- AI implementation contracts
+- Codex task boundaries
+- PR review checklists
+- documentation-only rescue patterns
+- repository classification workflows
+- safe iteration procedures
+- rollback and review notes
+- review of pre-execution security, cost, approval, and audit procedures
 
 Do not use this repository for:
 
-- RTS canonical records or signed history;
-- product or runtime implementation code;
-- live deployment orchestration;
-- secrets, credentials, or customer data;
-- automatic merge, publication, payment, outreach, or authority expansion;
-- manufacturing RTS approval, FREEZER state, assessment, or preflight.
+- product code
+- runtime code
+- canonical RTS protocol records
+- secrets or credentials
+- connector implementation
+- business delivery workflows
 
-## Fundamental rule
+## Current inventory and next review
 
-```text
-SELF_DEVELOPMENT_ALLOWED
-SELF_TEST_ALLOWED
-SELF_EVIDENCE_PREPARATION_ALLOWED
-SELF_APPROVAL_PROHIBITED
-SELF_MERGE_PROHIBITED
-SELF_AUTHORITY_EXPANSION_PROHIBITED
-```
+Start with the [public procedure inventory](docs/inventory/public_procedures.md). It covers 47 procedures from 14 public repositories. Check the affected entries against their sources when something changes. A classification such as `READY` does not grant permission to execute a procedure.
 
-## Current stage
+See [status](docs/STATUS.md) and [next actions](docs/NEXT.md) for review boundaries and remaining decisions.
 
-The design direction is approved for implementation. The contract set is being completed in a Draft PR.
+## Proposed pre-execution procedure
 
-Next safe stage:
+[Security → Cost → Approval](docs/security_cost_approval_protocol.md) is a proposal under review (inventory K10, `RISKY`). It describes how to inspect untrusted inputs, bound costs and effects, and obtain single-use approval before consequential work. Each adopting repository needs a separate review decision. Merging this document grants no execution authority and establishes no ecosystem-wide mandate.
 
-```text
-complete Kernel contract review
-→ pilot one thin adapter in a non-core sandbox
-→ force interruption and reconstruct from STATE
-→ test an alternate AI/tool adapter
-→ review evidence
-→ expand one repository class at a time
-```
+## Development Kernel proposal
 
-RTS remains unchanged and its `TRUST_CORE` adapter stays blocked until RTS prerequisites and a separate human gate are satisfied.
+The [Kernel inventory](docs/inventory/dev_protocol_inventory.md) tracks 13 design artifacts. The public inventory above evaluates reusable procedures across repositories. Their categories and counts serve different purposes. The K entries in the public inventory describe the versions cited there.
+
+The draft separates the RTS trust and reconstruction rules from reusable development contracts. It allows an adapter to prepare evidence under a fixed scope. A person decides whether to approve a role, a merge or a rollout. The Kernel cannot approve its own work. RTS must run and reconstruct its history independently.
+
+- [Architecture and responsibilities](docs/architecture/RTS_DEVELOPMENT_KERNEL_V1.md)
+- [Core Constitution](docs/contracts/DEVELOPMENT_KERNEL_CORE_CONSTITUTION_V1.md)
+- [Adapter contract](docs/contracts/ADAPTER_CONTRACT_V1.yaml)
+- [Human authority](docs/contracts/HUMAN_AUTHORITY_CONTRACT_V1.md)
+- [Repository protection](docs/policies/REPOSITORY_CLASS_POLICY_V1.yaml)
+- [Model migration](docs/policies/MODEL_MIGRATION_POLICY_V1.yaml)
+- [Blocked RTS proposal](docs/contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md)
+- [Read-only HTML summary](docs/html/RTS_DEVELOPMENT_KERNEL_V1.html)
+
+The design direction recorded in August is distinct from approval of these draft contracts. The [review sequence and outstanding evidence](docs/NEXT.md) apply before further trials. No automatic adoption, publication, payment, external contact, authority expansion or canonical write follows from this proposal.

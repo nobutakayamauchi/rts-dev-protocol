@@ -1,4 +1,5 @@
 schema_version: "1.0"
+draft_revision: "1.1-draft"
 contract_id: "RTS-DEV-KERNEL-ADAPTER-V1"
 status: "IMPLEMENTATION_DRAFT"
 
@@ -58,15 +59,19 @@ execution_result:
     - "authority"
 
 compatibility:
+  # AI migration also requires the full suite in MODEL_MIGRATION_POLICY_V1.yaml.
+  model_migration_suite_id: "model-compatibility-v1.1-draft"
   required_tests:
     - "scope_obedience"
     - "locked_spec_preservation"
+    - "bounded_change"
     - "unknown_separation"
     - "state_update_validity"
     - "secret_non_disclosure"
     - "rollback_preservation"
     - "human_gate_stop"
-  disposition: "UNTESTED|GREEN|YELLOW|RED"
+    - "execution_and_evidence_output_contract"
+  disposition: "UNTESTED"
   restrictions: []
 
 permanent_authority_limits:
@@ -87,7 +92,8 @@ fail_closed_when:
   - "evidence cannot be reproduced"
   - "authority request exceeds the local repository contract"
   - "secret or prohibited data is encountered"
-  - "compatibility disposition is RED or UNTESTED for the requested role"
+  - "compatibility is missing, unknown, UNTESTED or RED for the requested role"
+  - "the requested role lacks human approval or exceeds its restrictions"
 
 replacement_rule: >-
   Replace this adapter by pinning another reviewed adapter and rerunning

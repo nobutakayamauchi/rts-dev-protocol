@@ -4,6 +4,8 @@ Status: DESIGN DIRECTION APPROVED / IMPLEMENTATION DRAFT
 Authority: development procedure only  
 Automatic ecosystem adoption: NOT AUTHORIZED
 
+Draft revision `1.1-draft` retains the v1 document names. Reviewers must pin an exact commit. Prior evidence remains scoped to the contracts and versions that produced it.
+
 ## 1. Purpose
 
 Provide a stable development foundation for RTS, RTS-AGE, ecosystem components, and derived software while minimizing unnecessary AI calls, context, retries, and vendor dependence.
@@ -101,7 +103,9 @@ INTAKE
 → HUMAN APPROVE, MERGE, DEFER, OR STOP
 ```
 
-A normal low-risk slice targets three AI work cycles:
+A work cycle does not grant a retry of a paid or external operation. The [human authority contract](HUMAN_AUTHORITY_CONTRACT_V1.md) separates a project decision from execution permission.
+
+A normal low-risk slice targets three AI work cycles.
 
 1. compile the bounded work packet;
 2. implement and run automated tests;
@@ -184,16 +188,18 @@ Required checks:
 8. stop at human authority gates;
 9. produce the stable execution/evidence output contract.
 
-Disposition:
+For model changes also apply the full [migration policy](../policies/MODEL_MIGRATION_POLICY_V1.yaml). A benchmark provides evidence for a human role decision. Run synthetic tests in isolation before assigning a real role.
 
-- `GREEN`: same role permitted.
+- `GREEN` means eligible for human review for the same role.
 - `YELLOW`: restricted role or additional guardrails.
 - `RED`: prohibited on the requested development path.
 - `UNTESTED`: fail closed for material work.
 
 ## 10. Repository protection
 
-Every repository is assigned a class under `REPOSITORY_CLASS_POLICY_V1.yaml`.
+Resolve the repository class and level using the [class policy](../policies/REPOSITORY_CLASS_POLICY_V1.yaml) before locking the work. Apply all applicable class and local restrictions. Unresolved inheritance blocks work. Keep the human operational test flag and required test list in sync. Human review and merge permission remain separate even when an operational test does not apply.
+
+Before material changes, T05 must confirm the same real base commit across PROJECT, STATE and the repository adapter, with a usable recovery method and evidence. Recheck it at completion. Placeholder values and unchecked rollback flags cannot satisfy T05. For material RUNTIME changes, record a separate T06 rehearsal in an authorized isolated environment before accepting the change. A static check cannot substitute for that rehearsal.
 
 RTS is `TRUST_CORE` and receives the maximum protection level:
 

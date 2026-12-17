@@ -14,7 +14,7 @@ AUTOMATION MAY NOT BECOME THE DECISION HOLDER
 
 ## 2. Human-only decisions
 
-A human decision is required before:
+Signed and append-only history must never be rewritten. A human decision is required before any of these actions.
 
 - changing purpose, minimum success, or material non-goals;
 - changing repository class or reducing protection;
@@ -25,16 +25,20 @@ A human decision is required before:
 - making payment, contract, purchasing, or customer commitments;
 - accessing real confidential or protected data;
 - changing authority or governance semantics;
-- modifying RTS canonical rules, signed records, FREEZER state, or checkpoints;
+- proposing any change to RTS canonical rules, FREEZER state or checkpoints;
 - expanding rollout to a new repository class.
 
 ## 3. Required approval record
 
-A material approval should include:
+A material approval requires a record tied to the exact proposed scope and version. Include the following fields.
 
 ```yaml
 approval:
   decision_id: "<id>"
+  decision_kind: "<design, role, merge, rollout or other named decision>"
+  repository: "<owner/repository>"
+  base_commit: "<verified base>"
+  candidate_commit: "<reviewed candidate>"
   approver: "<human identity or approved role>"
   decision: "APPROVE|APPROVE_WITH_LIMITS|REJECT|DEFER"
   scope: "<exact bounded scope>"
@@ -48,6 +52,12 @@ approval:
 ```
 
 A chat statement may establish implementation direction when explicitly recorded, but repository merge and any higher authority remain separate decisions.
+
+### Project decisions and one-time execution
+
+This record establishes the scope of a human decision. An `APPROVE_WITH_LIMITS` decision requires explicit limits in the scope. A missing field, ambiguous scope, changed candidate, `REJECT` or `DEFER` cannot authorize the proposed action. A merge decision does not authorize a rollout or a paid run.
+
+The [pre-execution procedure](../security_cost_approval_protocol.md) remains a separate proposal. Where adopted, link a distinct, expiring execution approval to the project decision. Bind it to inspected content, provider, command, parameters, limits and effects. Enforce single use before dispatch. Changed inputs or bounds invalidate it. Publication and external writes require separate permission. Without adoption, existing local restrictions still apply.
 
 ## 4. Self-development boundary
 
@@ -74,7 +84,7 @@ When instructions conflict, use this order:
 6. adapter instructions;
 7. convenience or speed.
 
-An adapter or execution engine cannot override a higher rule.
+An adapter or execution engine cannot override a higher rule. Preserve stricter local restrictions at every level. If the proposed work conflicts with local prohibitions or the applicable rule is unclear, stop for human review.
 
 ## 6. Missing or ambiguous approval
 

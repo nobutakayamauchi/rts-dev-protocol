@@ -1,4 +1,5 @@
 schema_version: '1.0'
+draft_revision: '1.1-draft'
 status: UNAPPROVED
 
 profile:
@@ -53,8 +54,9 @@ unsupported_actions:
   - external_action_without_human_approval
 
 benchmark:
+  compatibility_suite_id: model-compatibility-v1.1-draft
   result: NOT_RUN
-  classification: RED
+  classification: UNTESTED
   passed: []
   failed: []
   unknown: []
