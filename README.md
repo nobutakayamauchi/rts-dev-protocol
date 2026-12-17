@@ -29,7 +29,7 @@ Use this repository for:
 - repository classification workflows
 - safe iteration procedures
 - rollback and review notes
-- pre-execution security, cost, approval, and audit procedures
+- review of pre-execution security, cost, approval, and audit procedures
 
 Do not use this repository for:
 
@@ -40,22 +40,12 @@ Do not use this repository for:
 - connector implementation
 - business delivery workflows
 
-## Mandatory pre-execution procedure
+## Current inventory and next review
 
-Any development path that accepts untrusted content, can spend money, can mutate an external system, or can publish consequential output must follow:
+Start with the [public procedure inventory](docs/inventory/public_procedures.md). It covers 47 procedures from 14 public repositories. Check the affected entries against their sources when something changes. A classification such as `READY` does not grant permission to execute a procedure.
 
-```text
-Security Gate
-→ Cost / Consequence Gate
-→ Explicit Single-Use Approval
-→ Scoped Execution
-→ Outcome Verification + Audit
-```
+See [status](docs/STATUS.md) and [next actions](docs/NEXT.md) for review boundaries and remaining decisions.
 
-See [Security → Cost → Approval Development Protocol](docs/security_cost_approval_protocol.md).
+## Proposed pre-execution procedure
 
-The Security Gate always comes first. Inputs that are ambiguous, uninspectable, structurally invalid, or not bound to a verified hash do not proceed to estimation or execution.
-
-## Current Priority
-
-The next priority is to create an inventory of reusable development protocols and decide which ones are ready, draft, stale, duplicate, risky, or belong elsewhere.
+[Security → Cost → Approval](docs/security_cost_approval_protocol.md) is a proposal under review (inventory K10, `RISKY`). It describes how to inspect untrusted inputs, bound costs and effects, and obtain single-use approval before consequential work. Each adopting repository needs a separate review decision. Merging this document grants no execution authority and establishes no ecosystem-wide mandate.

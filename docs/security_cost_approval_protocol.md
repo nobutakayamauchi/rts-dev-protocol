@@ -1,18 +1,20 @@
 # Security → Cost → Approval Development Protocol
 
-Status: REVIEW-REQUIRED DEVELOPMENT PROCEDURE
+**Proposal under review · K10 · RISKY**
 
-This procedure applies when development work can ingest untrusted content, invoke paid services, mutate external systems, publish material, or execute consequential actions.
+This document grants no authority. A repository owner must explicitly review and adopt a defined scope before the following requirements take effect there. Existing local restrictions continue to apply. No Development Kernel installation is required.
+
+Within that scope, use the procedure when development work can ingest untrusted content, invoke paid services, mutate external systems, publish material, or execute consequential actions. Reading trusted local material without such effects falls outside this proposal. Stop for review when scope is unclear.
 
 ## Required order
 
 ```text
 1. Inspect and constrain input
-2. Produce SECURITY_PASS bound to an input hash
+2. Bind SECURITY_PASS to the exact inspected input hash
 3. Estimate cost and operational consequence
 4. Display the bounded execution envelope
 5. Obtain explicit single-use approval
-6. Execute exactly once within that envelope
+6. Consume the approval once and dispatch at most once within the envelope
 7. Verify output and record the outcome
 ```
 
@@ -20,9 +22,9 @@ Skipping or reordering the gates is a protocol failure.
 
 ## Security inspection
 
-Inspect all relevant surfaces: media, documents, archives, structured data, filenames, paths, metadata, manifests, prompts, URLs, environment references, and command arguments.
+Inspect relevant media, documents, archives, structured data, filenames, paths, metadata, manifests, prompts, URLs, environment references and command arguments. Keep inspection isolated and bounded. Quarantine anything that cannot be inspected safely without launching the proposed action.
 
-Required controls:
+Apply the following controls where relevant to the input.
 
 - allowlisted formats and schemas
 - actual MIME/structure verification
@@ -36,9 +38,11 @@ Required controls:
 - ambiguous or uninspectable content quarantined or rejected
 - downstream approval bound to the inspected content hash
 
+If inspection transforms an input, retain the source hash and validate the final bytes separately. Bind the pass and approval to the exact bytes used for execution. Reject missing or mismatched hashes before estimation and recheck before dispatch.
+
 ## Cost and consequence estimate
 
-After SECURITY_PASS, calculate and show:
+After SECURITY_PASS, show the proposed limits and effects.
 
 - provider, account/project, region, and operation
 - resource size, model/API, CPU, memory, accelerator, runtime, parallelism, and retries
@@ -47,15 +51,19 @@ After SECURITY_PASS, calculate and show:
 - external side effects, publication, or mutation
 - cancellation, rollback, and cleanup behavior
 
-Conservative defaults are mandatory: one task, no automatic retry, bounded runtime, bounded input, and no paid automatic fallback.
+Limit execution to one task with bounded runtime and input, no automatic retry and no paid automatic fallback. Stop if an upper bound on cost or impact cannot be established. Record a zero cost explicitly for unpaid operations.
 
 ## Approval
 
-Approval must be explicit, time-limited, single-use, parameter-bound, provider-bound, and hash-bound. A changed input, command, provider, limit, or consequence invalidates the approval.
+An authorized human approves one specific execution. Review of a design, a PR merge, a project decision, passing tests or a previous run cannot authorize it. A project decision ID may link the records but cannot substitute for the execution approval.
+
+Record a unique approval ID, approver, issue and expiration times, security result, input hash, exact command and parameters, provider, account, region, limits, expected effects, cleanup and rollback plan. For an entirely local operation, mark provider, account and region as inapplicable where appropriate. Always include the approver, expiration, input hash and execution bounds. Reference credentials by safe identifiers only. A change to any bound value invalidates the approval. Repeat inspection and estimation as needed and obtain a fresh decision.
+
+Reject missing, expired, revoked, already consumed or mismatched approvals. Check and consume the approval atomically before dispatch. If dispatch status is uncertain, reconcile the original job before considering a new request. Never automatically resubmit. Publication and external writes each require their own explicit authorization.
 
 ## Execution
 
-Execution code must enforce the envelope. Operator habit is not a control.
+The executor must enforce the approved bounds. Stop if enforcement is unavailable.
 
 - prevent duplicate paid execution
 - reject widened parameters
@@ -65,7 +73,7 @@ Execution code must enforce the envelope. Operator habit is not a control.
 
 ## Audit record
 
-Record the Security Gate result, hashes, estimate, approval, exact parameters, provider job identifier, duration, output verification, known cost, cleanup, and deviations.
+Record the Security Gate result, hashes, estimate, approval ID and consumption, safe parameter references, provider job identifier where applicable, duration, output verification, known cost, cleanup and deviations. Keep protected details in access-controlled records. Exclude secrets and private payloads from logs and public documents.
 
 ## Emergency overflow compute
 

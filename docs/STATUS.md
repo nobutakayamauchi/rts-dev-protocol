@@ -1,6 +1,6 @@
 # rts-dev-protocol Status
 
-Status: PARTS / DEV-PROTOCOL / INVENTORY NEEDED
+Status: PARTS / DEV-PROTOCOL / INVENTORY RECORDED
 
 rts-dev-protocol is the development protocol and AI implementation procedure shelf for the RTS ecosystem.
 
@@ -13,6 +13,8 @@ It is not a runtime implementation repository.
 It is not a product repository.
 
 It is not a business workflow repository.
+
+The [public procedure inventory](inventory/public_procedures.md) records the initial review. Adoption decisions remain open. The [security, cost and approval procedure](security_cost_approval_protocol.md) remains a proposal.
 
 ## Current Position
 
