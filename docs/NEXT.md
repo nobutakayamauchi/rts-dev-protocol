@@ -1,10 +1,10 @@
 # rts-dev-protocol Next Actions
 
-The next goal is an inventory pass, not implementation expansion.
+Use the [existing inventory of 47 public procedures](inventory/public_procedures.md) for the next risk review. Revisit changed evidence and unresolved decisions only. Keep implementation and adoption decisions separate.
 
 ## Next Tasks
 
-1. List existing development procedures, prompts, checklists, and protocol notes.
+1. Check for new or changed procedures, prompts, checklists, and protocol notes.
 2. Identify which materials are ready, draft, stale, duplicate, risky, or misplaced.
 3. Confirm which procedures apply globally and which are repository-specific.
 4. Separate facts, assumptions, unverified material, risks, and open questions.
@@ -15,7 +15,6 @@ The next goal is an inventory pass, not implementation expansion.
 ## Suggested Follow-up Files
 
 ```text
-docs/inventory/dev_protocol_inventory.md
 docs/contracts/implementation_contract.md
 docs/checklists/pr_review_checklist.md
 docs/relations/adjacent_repo_boundaries.md
@@ -64,9 +63,9 @@ Do not:
 
 ## Next Recommended Task
 
-Create `docs/inventory/dev_protocol_inventory.md`.
+Review K10 against the [proposed pre-execution procedure](security_cost_approval_protocol.md). Record any decision to adopt it separately for each affected repository.
 
-That file should list each known development procedure or checklist with:
+For additions to the public inventory, keep these fields:
 
 1. name
 2. path
