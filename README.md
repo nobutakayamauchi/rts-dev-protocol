@@ -49,3 +49,20 @@ See [status](docs/STATUS.md) and [next actions](docs/NEXT.md) for review boundar
 ## Proposed pre-execution procedure
 
 [Security → Cost → Approval](docs/security_cost_approval_protocol.md) is a proposal under review (inventory K10, `RISKY`). It describes how to inspect untrusted inputs, bound costs and effects, and obtain single-use approval before consequential work. Each adopting repository needs a separate review decision. Merging this document grants no execution authority and establishes no ecosystem-wide mandate.
+
+## Development Kernel proposal
+
+The [Kernel inventory](docs/inventory/dev_protocol_inventory.md) tracks 13 design artifacts. The public inventory above evaluates reusable procedures across repositories. Their categories and counts serve different purposes. The K entries in the public inventory describe the versions cited there.
+
+The draft separates the RTS trust and reconstruction rules from reusable development contracts. It allows an adapter to prepare evidence under a fixed scope. A person decides whether to approve a role, a merge or a rollout. The Kernel cannot approve its own work. RTS must run and reconstruct its history independently.
+
+- [Architecture and responsibilities](docs/architecture/RTS_DEVELOPMENT_KERNEL_V1.md)
+- [Core Constitution](docs/contracts/DEVELOPMENT_KERNEL_CORE_CONSTITUTION_V1.md)
+- [Adapter contract](docs/contracts/ADAPTER_CONTRACT_V1.yaml)
+- [Human authority](docs/contracts/HUMAN_AUTHORITY_CONTRACT_V1.md)
+- [Repository protection](docs/policies/REPOSITORY_CLASS_POLICY_V1.yaml)
+- [Model migration](docs/policies/MODEL_MIGRATION_POLICY_V1.yaml)
+- [Blocked RTS proposal](docs/contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md)
+- [Read-only HTML summary](docs/html/RTS_DEVELOPMENT_KERNEL_V1.html)
+
+The design direction recorded in August is distinct from approval of these draft contracts. The [review sequence and outstanding evidence](docs/NEXT.md) apply before further trials. No automatic adoption, publication, payment, external contact, authority expansion or canonical write follows from this proposal.

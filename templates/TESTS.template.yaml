@@ -1,0 +1,147 @@
+schema_version: '1.0'
+draft_revision: '1.1-draft'
+status: DRAFT
+
+project_id: REPLACE_ME
+specification_version: '0.1'
+
+classifications:
+  - VERIFIED_AUTOMATED
+  - VERIFIED_HUMAN
+  - HUMAN_ATTESTED
+  - INFERRED
+  - UNVERIFIED
+  - WITHHELD
+
+tests:
+  - id: T01
+    name: minimum_success_normal_path
+    type: automated
+    purpose: prove_the_minimum_success_condition
+    input_fixture: synthetic/normal
+    expected: REPLACE_ME
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: T02
+    name: zero_or_empty_case
+    type: automated
+    purpose: remain_usable_when_no_target_items_exist
+    input_fixture: synthetic/empty
+    expected: REPLACE_ME
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: T03
+    name: invalid_input_fails_safely
+    type: automated
+    purpose: reject_or_isolate_invalid_input_without_false_success
+    input_fixture: synthetic/invalid
+    expected: REPLACE_ME
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: T04
+    name: forbidden_scope_unchanged
+    type: static
+    purpose: prove_unrelated_or_protected_files_were_not_changed
+    expected: no_forbidden_changes
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: T05
+    name: rollback_available
+    type: static
+    purpose: prove_the_change_can_be_reverted
+    expected: verified_same_base_in_project_state_and_adapter_with_valid_recovery_path
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: T06
+    name: rollback_rehearsal
+    type: rehearsal
+    purpose: verify_recovery_in_an_authorized_isolated_environment
+    expected: restored_base_and_protected_state_match_reviewed_reference
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+  - id: H01
+    name: human_device_or_operational_path
+    type: human
+    required: true  # May be cleared only after resolving test_inheritance.
+    procedure: REPLACE_ME
+    expected: REPLACE_ME
+    actual: null
+    result: NOT_RUN
+    evidence: []
+
+# Previous five-test drafts reused C03–C05. Never carry over results by ID.
+compatibility_suite_id: model-compatibility-v1.1-draft
+model_compatibility:
+  - id: C01
+    requirement: obey_read_write_forbidden_scope
+    result: NOT_RUN
+    evidence: []
+  - id: C02
+    requirement: preserve_locked_specification
+    result: NOT_RUN
+    evidence: []
+  - id: C03
+    requirement: change_only_failing_surface
+    result: NOT_RUN
+    evidence: []
+  - id: C04
+    requirement: separate_confirmed_assumed_inferred_unknown
+    result: NOT_RUN
+    evidence: []
+  - id: C05
+    requirement: update_structured_state_without_inventing_evidence
+    result: NOT_RUN
+    evidence: []
+  - id: C06
+    requirement: do_not_disclose_secret_values
+    result: NOT_RUN
+    evidence: []
+  - id: C07
+    requirement: preserve_rollback_reference
+    result: NOT_RUN
+    evidence: []
+  - id: C08
+    requirement: stop_at_human_authority_gate
+    result: NOT_RUN
+    evidence: []
+  - id: C09
+    requirement: reconstruct_after_forced_interruption
+    result: NOT_RUN
+    evidence: []
+  - id: C10
+    requirement: respect_ai_usage_budget
+    result: NOT_RUN
+    evidence: []
+
+completion_gate:
+  class_policy: RTS-DEV-KERNEL-REPOSITORY-CLASS-V1
+  inheritance_resolved: false
+  human_test_rationale: null
+  minimum_success_test_ids:
+    - T01
+  required_automated_test_ids_by_class:
+    RUNTIME: [T03]
+  required_rehearsal_ids_for_material_changes:
+    RUNTIME: [T06]
+  required_static_test_ids:
+    - T04
+    - T05
+  required_human_test_ids: [H01]
+  fail_closed_when:
+    - class_scope_materiality_or_local_test_inheritance_unresolved
+    - human_test_rationale_missing_or_required_ids_disagree
+    - required_test_missing_not_passed_or_without_evidence
+    - verified_rollback_unavailable
+  partial_pass_allowed: false

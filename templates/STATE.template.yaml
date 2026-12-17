@@ -1,0 +1,71 @@
+schema_version: '1.0'
+draft_revision: '1.1-draft'
+status: DRAFT
+
+execution:
+  run_id: REPLACE_ME
+  project_id: REPLACE_ME
+  project_spec_version: '0.1'
+  ai_profile_id: REPLACE_ME
+  ai_profile_version: REPLACE_ME
+  base_commit: null
+  current_commit: null
+  phase: INTAKE
+  state: BLOCKED
+
+scope:
+  active_slice: REPLACE_ME
+  read: []
+  write: []
+  forbidden: []
+
+completed: []
+failed: []
+blocked:
+  - code: HUMAN_SPEC_LOCK_REQUIRED
+    evidence: []
+  - code: ROLLBACK_UNVERIFIED
+    evidence: []
+
+claims:
+  verified_automated: []
+  verified_human: []
+  human_attested: []
+  inferred: []
+  unverified: []
+  withheld: []
+
+unknowns: []
+
+evidence:
+  - id: E00
+    type: NONE
+    classification: UNVERIFIED
+    reference: null
+    bound_commit: null
+
+usage:
+  cycles_used: 0
+  maximum_cycles: 5
+  repeat_failures_without_new_evidence: 0
+  loaded_skills: []
+
+rollback:
+  # Set true only after T05 verifies the pinned base and recovery path.
+  available: false
+  commit: null
+  evidence: []
+  instructions: revert_bounded_commit_or_close_unmerged_pr
+
+next_action:
+  task: obtain_human_specification_lock
+  human_required: true
+  allowed_changes: []
+
+stop_conditions:
+  - scope_violation
+  - secret_detected
+  - evidence_mismatch
+  - rollback_unavailable
+  - authority_boundary_unclear
+  - usage_budget_exhausted

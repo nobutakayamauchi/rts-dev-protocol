@@ -76,3 +76,43 @@ For additions to the public inventory, keep these fields:
 7. allowed outputs
 8. risk
 9. next smallest safe action
+
+## Kernel draft review
+
+The [Kernel inventory](inventory/dev_protocol_inventory.md) tracks draft artifacts separately. Review the contracts and the existing trial evidence before any new pilot. A repository receiving a trial must permit it under its own rules.
+
+### What the recovery evidence covers
+
+A separate offline session used only the [interruption state](https://github.com/nobutakayamauchi/codex-connector-test/blob/5108767adb4d2a2257750534a309ce09af47950f/.rts-dev/STATE.yaml) and the other four files in its recovery read set. The normalized output was 26 bytes including the final LF. Its SHA-256 matched the [recorded output](https://github.com/nobutakayamauchi/codex-connector-test/blob/d6b200b9e2da912cbc47cbf38b87e4106bf7cf1f/.rts-dev/EVIDENCE.yaml#L18-L25).
+
+- Output SHA-256 `08baaf01a0dbf86bf577117349a9299fff18b195a8aebdbb3565149209085381`
+- Exact output, no blank lines, uniqueness and byte ordering passed in the replay.
+- This tested the old fixture in isolation. It did not test a different model, permissions on a live branch, rollback, human approval or the revised suite. No current test receives a pass from this exercise.
+
+### Before leaving Draft
+
+1. Review the [authority contract](contracts/HUMAN_AUTHORITY_CONTRACT_V1.md), class inheritance, evidence fields, links, rollback and all YAML mappings at the candidate commit. Record the human review separately.
+2. Resolve the [trial scope objection](https://github.com/nobutakayamauchi/codex-connector-test/pull/3#discussion_r3709814592) before reusing that repository. A different permitted, non-core sandbox may be proposed instead. Do not import the Kernel into another repository on the strength of the old pilot.
+3. Verify the [model policy](policies/MODEL_MIGRATION_POLICY_V1.yaml) against the [test template](../templates/TESTS.template.yaml). Use fresh synthetic evidence and record adapter identity, versions, scope, limits, results and unknowns. Keep unrun tests marked `NOT_RUN`.
+4. Keep the PR in Draft pending human contract review and the decision on a permitted pilot. A release, pilot, role assignment, merge and each rollout decision require distinct scope and evidence.
+
+### Before expanding beyond a sandbox
+
+After authorization, run a bounded interruption test under the pinned candidate contracts. A genuinely different model or execution agent must recover from the declared files. Record the exact version, compare output, scope, evidence quality, usage and rollback, and stop for a human decision. Preserve the distinction between a change of tools and a change of model.
+
+### Proposed rollout order
+
+```text
+SANDBOX
+→ COMPONENT
+→ PRODUCT
+→ RUNTIME
+→ GOVERNANCE
+→ TRUST_CORE
+```
+
+Each repository receives its own branch, evidence, rollback point, and human decision. No automatic cross-repository synchronization or mutation is permitted.
+
+### RTS remains blocked
+
+The [TRUST_CORE proposal](contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md) requires merged Stage 2 classification, a reference and overlap review, a fixed RTS base and a bounded rollback. Gate A permits only an isolated proposal and read-only, fail-closed tests. Gate B requires separate RTS review of the diff, evidence, protected bytes, uncertainty and rollback. Do not change RTS, deploy, synchronize repositories or expand authority from this draft.
