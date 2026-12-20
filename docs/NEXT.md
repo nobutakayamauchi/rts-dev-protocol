@@ -14,9 +14,10 @@ Use the [existing inventory of 47 public procedures](inventory/public_procedures
 
 ## Suggested Follow-up Files
 
+The [PR review checklist](checklists/pr_review_checklist.md) is available for review. Try it on one change before deciding whether to adopt it. The remaining candidates are listed below.
+
 ```text
 docs/contracts/implementation_contract.md
-docs/checklists/pr_review_checklist.md
 docs/relations/adjacent_repo_boundaries.md
 ```
 
