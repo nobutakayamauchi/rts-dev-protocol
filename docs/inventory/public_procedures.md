@@ -59,7 +59,7 @@
 ## 草案を読むときの注意
 
 - [PR #1](https://github.com/nobutakayamauchi/rts-dev-protocol/pull/1) は統合済み。[PR #2](https://github.com/nobutakayamauchi/rts-dev-protocol/pull/2) と [PR #3](https://github.com/nobutakayamauchi/rts-dev-protocol/pull/3) は調査時点で未統合。#2 の `docs/inventory/dev_protocol_inventory.md` は開発基盤の案を13件扱う。独立した棚卸しが上書きしないよう、本資料は別名で置く。
-- [試験票](#試験番号と完了条件を突き合わせる) の互換試験 C03・C04・C05 は、[移行方針](#交代前後で条件が変わらないか見る) の C04 の一部・C08・C09 にそれぞれ対応するという読み方ができる。方針側の C03・C05・C06・C07・C10 の独立した対応欄は未確認。番号だけで合格を転記しない。
+- 旧版 `36eb72d` の[試験票](#試験番号と完了条件を突き合わせる)は互換試験が5件で、C03・C04・C05 の意味が後の草案と異なる。[移行方針の再確認](#交代前後で条件が変わらないか見る)を参照し、番号だけで合格を転記しない。
 - [リポジトリの境界](../STATUS.md) と [作業上の注意](../../AGENTS.md) を優先する。外部操作、実行時の権限や費用、復帰手順の有効性は文書の照合だけでは確定できない。
 
 ## 調査と分類
@@ -750,7 +750,8 @@
 - **禁止・危険**　無断交代や成功条件の変更をしない。試験結果から利用許可を推論しない
 - **レビュー**　候補の初期状態は未承認。人が役割を判断
 - **復旧**　旧状態と版を保持。復元試験の結果は未確認
-- **次**　試験票に直接の対応がない残り5項目の扱いを確認
+- **再確認**　PR #2 の `e65c44e` では[移行方針](https://github.com/nobutakayamauchi/rts-dev-protocol/blob/e65c44ed4237ffd732241983b8b24e661cebd503/docs/policies/MODEL_MIGRATION_POLICY_V1.yaml#L41-L64)と[試験票](https://github.com/nobutakayamauchi/rts-dev-protocol/blob/e65c44ed4237ffd732241983b8b24e661cebd503/templates/TESTS.template.yaml#L84-L126)の試験群・C01〜C10・各要件が一致。ひな型の結果は全て `NOT_RUN`。
+- **次**　[担当交代時の確認例](../checklists/pr_review_checklist.md#担当aiが途中で変わるとき)で中断後の再開を試す。架空データでの練習と異なるモデルによる実地の復元は別々に記録する。
 
 **根拠**　未統合案
 
