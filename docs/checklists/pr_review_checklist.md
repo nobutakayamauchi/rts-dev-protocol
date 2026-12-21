@@ -7,6 +7,42 @@
 - [ ] 合格条件ごとに対象版、入力・操作、期待値、実測、証拠の所在を対応させる。不具合なら修正前に再現を試み、再現できなかった場合も書く。
 - [ ] 成果物を使う人の手順で試し、失敗や仕様の見落としを影響の大きい順に並べる。許可範囲で修正し、[失敗した操作と回帰試験](../inventory/public_procedures.md#修正前後の証拠を照合する)を修正版でやり直す。未解決の項目には理由と次の確認を添える。
 
+### 回帰試験が不具合を検出できるか
+
+部品・製品の不具合修正で、[原因を一つに絞った](../inventory/public_procedures.md#再現した不具合を一つずつ切り分ける)後に使う。既存の試験で検出できれば再利用する。文言の修正や挙動を維持する整理で、失敗を作る必要はない。
+
+- [ ] **修正前（RED）**　不具合が起きる入力と、従来どおり動くべき入力を一緒に試す。前者だけが想定した理由で失敗するか。初めから全件合格なら検出力は未確認。依存不足などで試験に到達しなければ「未実行」とし、原因を記す。
+- [ ] **修正後（GREEN）**　最小限の修正を加え、同じ試験・入力・環境で両方の合格を確認する。試験を直した場合は修正前から比較し直す。実装を整理した後も再実行する。
+- [ ] **反証と再確認**　「修正がなくても通る」という疑いが残る場合や試験を後から追加した場合は、隔離した複製で修正だけを外し、同じ失敗が戻るか試す。修正を戻して再度合格を確認する。共有ブランチや作業中の差分は巻き戻さない。安全に比較できなければ未確認の範囲を残す。
+
+既存の検証欄に試験名、実行方法、各版で失敗した項目と実測値を添える。参考資料　[Superpowersのテスト駆動開発](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md) と [完了前の再検証](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md)。
+
+<details>
+<summary>実行例　上限10の判定で、何でも許可する誤修正を見抜く（Python 3）</summary>
+
+10だけを試すと、常に許可する誤修正も通る。11を加えると、元の不具合と誤修正で失敗する入力が異なる。以下は架空の判定をメモリ上で比べる例。
+
+```sh
+python3 - <<'PY'
+cases = [(9, True), (10, True), (11, False)]
+old = lambda n: n < 10
+fixed = lambda n: n <= 10
+for stage, allowed, expected_failures in [
+    ("RED", old, [10]),
+    ("GREEN", fixed, []),
+    ("always allow", lambda n: True, [11]),
+    ("without fix", old, [10]),
+    ("restored", fixed, []),
+]:
+    failures = [n for n, expected in cases if allowed(n) != expected]
+    print(stage, failures)
+    if failures != expected_failures:
+        raise SystemExit("unexpected failures")
+PY
+```
+
+</details>
+
 ## 成果物に合わせた確認例
 
 | 対象 | 何を試すか | 残す証拠 |
