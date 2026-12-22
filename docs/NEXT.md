@@ -14,9 +14,10 @@ Use the [existing inventory of 47 public procedures](inventory/public_procedures
 
 ## Suggested Follow-up Files
 
+The [PR review checklist](checklists/pr_review_checklist.md) is available for review. Try it on one change before deciding whether to adopt it. The remaining candidates are listed below.
+
 ```text
 docs/contracts/implementation_contract.md
-docs/checklists/pr_review_checklist.md
 docs/relations/adjacent_repo_boundaries.md
 ```
 
@@ -88,6 +89,13 @@ A separate offline session used only the [interruption state](https://github.com
 - Output SHA-256 `08baaf01a0dbf86bf577117349a9299fff18b195a8aebdbb3565149209085381`
 - Exact output, no blank lines, uniqueness and byte ordering passed in the replay.
 - This tested the old fixture in isolation. It did not test a different model, permissions on a live branch, rollback, human approval or the revised suite. No current test receives a pass from this exercise.
+
+### Repeatable contract checks
+
+The [local validation guide](kernel_validation.md) records synthetic C01–C10
+counterexamples and corrected controls, a forced process restart and HIKARI
+replays using pinned existing implementations. These tests check the design,
+not the eligibility of any real AI. No template status is promoted.
 
 ### Before leaving Draft
 

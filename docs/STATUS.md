@@ -76,7 +76,9 @@ Do not expand it into runtime, product, deployment, or business workflow impleme
 
 ## Development Kernel review
 
-The [design direction](architecture/RTS_DEVELOPMENT_KERNEL_V1.md) dates to 2026-08-04. The [13 design artifacts](inventory/dev_protocol_inventory.md) remain under review. Kernel draft revision `1.1-draft` updates the YAML contracts within the v1 proposal. The review must pin a commit and the exact suite before assigning any role. There is no approval for a rollout or RTS integration.
+The [design direction](architecture/RTS_DEVELOPMENT_KERNEL_V1.md) dates to 2026-08-04. The [13 design artifacts](inventory/dev_protocol_inventory.md) remain under review. Kernel draft revision `1.2-draft` updates the YAML contracts within the v1 proposal. The review must pin a commit and the exact suite before assigning any role. There is no approval for a rollout or RTS integration.
+
+The [contract validation guide](kernel_validation.md) adds a local deterministic control suite and pinned HIKARI replay evidence. Actual cross-model migration, independently authenticated approvals and device observation remain unverified.
 
 The [first sandbox report](https://github.com/nobutakayamauchi/rts-dev-protocol/pull/2#issuecomment-5174953701) covers the earlier `36eb72d` draft. Its [evidence](https://github.com/nobutakayamauchi/codex-connector-test/blob/d6b200b9e2da912cbc47cbf38b87e4106bf7cf1f/.rts-dev/EVIDENCE.yaml#L51-L63) describes same-session recovery. An [open scope objection](https://github.com/nobutakayamauchi/codex-connector-test/pull/3#discussion_r3709814592) concerns storing Kernel contracts in that fixture. Treat the trial as historical evidence only. Direct human observation and cross-model recovery require their own records. See [next actions](NEXT.md) for the limits of the offline replay.
 

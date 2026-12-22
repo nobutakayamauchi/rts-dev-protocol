@@ -4,9 +4,9 @@ Status: IMPLEMENTATION DRAFT / REVIEW REQUIRED
 
 This inventory is documentation and contract material only. It changes no RTS authority, runtime, deployment, product behavior, or external action.
 
-This register covers 13 Kernel artifacts. Use [the public inventory](public_procedures.md) for the 47 cross-repository procedures. Its K entries describe earlier revisions at their cited commits.
+This register covers 13 Kernel design artifacts. The [local validation guide](../kernel_validation.md) is supplemental test evidence, not a new operational contract. Use [the public inventory](public_procedures.md) for the 47 cross-repository procedures. Its K entries describe earlier revisions at their cited commits.
 
-## Compatibility evidence for revision 1.1-draft
+## Compatibility evidence for revision 1.2-draft
 
 The [policy](../policies/MODEL_MIGRATION_POLICY_V1.yaml) and [test template](../../templates/TESTS.template.yaml) share the ten requirements in `model-compatibility-v1.1-draft`. Match the suite, test ID, requirement, adapter version and commit before evaluating evidence. The five-test draft at [36eb72d](https://github.com/nobutakayamauchi/rts-dev-protocol/blob/36eb72d45486dce9c201415526b47f1f781765be/templates/TESTS.template.yaml#L74-L89) used other meanings.
 

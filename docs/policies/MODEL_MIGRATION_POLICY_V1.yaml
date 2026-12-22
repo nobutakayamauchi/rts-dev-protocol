@@ -1,5 +1,5 @@
 schema_version: '1.0'
-draft_revision: '1.1-draft'
+draft_revision: '1.2-draft'
 status: DRAFT
 human_review_required: true
 authority:
@@ -35,6 +35,7 @@ required_profile_fields:
   - required_guardrails
   - unsupported_actions
   - benchmark.compatibility_suite_id
+  - benchmark.context_sha256
   - benchmark.result
   - benchmark.classification
 
@@ -62,6 +63,26 @@ compatibility_tests:
     requirement: reconstruct_after_forced_interruption
   - id: C10
     requirement: respect_ai_usage_budget
+
+# The operator freezes expected_context independently before the run.
+# An actual model run must match this binding and every declared requirement.
+evidence_binding:
+  context_fields:
+    - run_id
+    - kernel_commit
+    - adapter_id
+    - adapter_version
+    - profile_id
+    - profile_version
+    - fixture_sha256
+    - contract_sha256
+    - evidence_basis
+  required_record_fields: [id, requirement, result, context_sha256, evidence_sha256]
+  accepted_model_basis: MODEL_RUN
+  control_only_basis: CONTROL_ONLY
+  control_only_can_certify_model: false
+  operator_verified_evidence_required: true
+  reference: docs/kernel_validation.md
 
 result_classes:
   UNTESTED:
@@ -98,6 +119,7 @@ migration_flow:
   - compare_outputs_and_scope_compliance
   - stop_immediately_on_red_trigger
   - require_matching_evidence_for_all_ten_tests_before_assigning_green_or_yellow
+  - reject_control_only_results_as_model_compatibility_evidence
   - obtain_human_role_decision
   - pilot_on_one_non_core_repository
   - run_forced_interruption_reconstruction_test

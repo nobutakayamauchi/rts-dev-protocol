@@ -4,7 +4,7 @@ Status: DESIGN DIRECTION APPROVED / IMPLEMENTATION DRAFT
 Decision date: 2026-08-04  
 Authority: development architecture only; repository merge remains human-gated
 
-The design decision below is distinct from adoption. Draft revision `1.1-draft` and the [pilot review](../NEXT.md) remain open. Local repository restrictions still apply.
+The design decision below is distinct from adoption. Draft revision `1.2-draft` and the [pilot review](../NEXT.md) remain open. Local repository restrictions still apply.
 
 ## 1. Decision
 

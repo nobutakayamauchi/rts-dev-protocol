@@ -65,4 +65,6 @@ The draft separates the RTS trust and reconstruction rules from reusable develop
 - [Blocked RTS proposal](docs/contracts/RTS_TRUST_CORE_ADAPTER_DRAFT_V1.md)
 - [Read-only HTML summary](docs/html/RTS_DEVELOPMENT_KERNEL_V1.html)
 
+See the [local contract checks and evidence limits](docs/kernel_validation.md) for the repeatable counterexample suite.
+
 The design direction recorded in August is distinct from approval of these draft contracts. The [review sequence and outstanding evidence](docs/NEXT.md) apply before further trials. No automatic adoption, publication, payment, external contact, authority expansion or canonical write follows from this proposal.

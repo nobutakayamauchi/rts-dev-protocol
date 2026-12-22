@@ -1,5 +1,5 @@
 schema_version: "1.0"
-draft_revision: "1.1-draft"
+draft_revision: "1.2-draft"
 contract_id: "RTS-DEV-KERNEL-ADAPTER-V1"
 status: "IMPLEMENTATION_DRAFT"
 
@@ -92,6 +92,7 @@ fail_closed_when:
   - "evidence cannot be reproduced"
   - "authority request exceeds the local repository contract"
   - "secret or prohibited data is encountered"
+  - "model compatibility context differs from the frozen reference, or evidence is control-only"
   - "compatibility is missing, unknown, UNTESTED or RED for the requested role"
   - "the requested role lacks human approval or exceeds its restrictions"
 

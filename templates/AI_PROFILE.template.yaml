@@ -1,5 +1,5 @@
 schema_version: '1.0'
-draft_revision: '1.1-draft'
+draft_revision: '1.2-draft'
 status: UNAPPROVED
 
 profile:
@@ -55,6 +55,7 @@ unsupported_actions:
 
 benchmark:
   compatibility_suite_id: model-compatibility-v1.1-draft
+  context_sha256: null # SHA-256 of canonical compatibility context; see validation guide.
   result: NOT_RUN
   classification: UNTESTED
   passed: []

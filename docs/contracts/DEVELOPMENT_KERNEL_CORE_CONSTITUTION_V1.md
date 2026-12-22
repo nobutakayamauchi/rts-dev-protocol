@@ -4,7 +4,7 @@ Status: DESIGN DIRECTION APPROVED / IMPLEMENTATION DRAFT
 Authority: development procedure only  
 Automatic ecosystem adoption: NOT AUTHORIZED
 
-Draft revision `1.1-draft` retains the v1 document names. Reviewers must pin an exact commit. Prior evidence remains scoped to the contracts and versions that produced it.
+Draft revision `1.2-draft` retains the v1 document names. Reviewers must pin an exact commit. Prior evidence remains scoped to the contracts and versions that produced it.
 
 ## 1. Purpose
 
