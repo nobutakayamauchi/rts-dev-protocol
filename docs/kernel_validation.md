@@ -35,7 +35,7 @@ Do not manufacture evidence or set any template result to PASS.
 
 ## Repeatable local checks
 
-Run in an isolated local checkout with Python 3 and PyYAML installed:
+Run in an isolated local checkout with Python 3, PyYAML, cryptography and Node.js installed:
 
 ```sh
 python3 -B -m unittest discover -s validation -v
@@ -124,8 +124,7 @@ examples. Continue to use job/revision-specific evidence where adopted.
 
 ## Remaining gates
 
-The human contract review of the exact candidate and separate permitted pilot
-decision remain required by [NEXT](NEXT.md). The user's direction to improve
+Use the [detached review packet](merge_review_packet.md) to separately record the exact candidate human contract review, local validation scope and merge decision. The human review and pilot-scope decision remain required by [NEXT](NEXT.md). The user's direction to improve
 and test this proposal is not an independently verified operational test or
 an approval for a new AI role. The old pilot's scope objection is not resolved
 by a local replay. Do not re-use its repository. Actual alternate model,

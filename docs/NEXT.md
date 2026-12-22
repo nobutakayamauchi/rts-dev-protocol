@@ -99,6 +99,12 @@ not the eligibility of any real AI. No template status is promoted.
 
 ### Before leaving Draft
 
+Prepare the [exact-candidate review packet](merge_review_packet.md). The
+documentary merge is distinct from actual adoption. Record the human contract
+review and merge decision only after fixing the candidate and base. A local
+synthetic validation may use an explicitly permitted disposable directory;
+it cannot approve a different repository, role, live run or rollout.
+
 1. Review the [authority contract](contracts/HUMAN_AUTHORITY_CONTRACT_V1.md), class inheritance, evidence fields, links, rollback and all YAML mappings at the candidate commit. Record the human review separately.
 2. Resolve the [trial scope objection](https://github.com/nobutakayamauchi/codex-connector-test/pull/3#discussion_r3709814592) before reusing that repository. A different permitted, non-core sandbox may be proposed instead. Do not import the Kernel into another repository on the strength of the old pilot.
 3. Verify the [model policy](policies/MODEL_MIGRATION_POLICY_V1.yaml) against the [test template](../templates/TESTS.template.yaml). Use fresh synthetic evidence and record adapter identity, versions, scope, limits, results and unknowns. Keep unrun tests marked `NOT_RUN`.
