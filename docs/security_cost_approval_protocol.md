@@ -40,6 +40,17 @@ Apply the following controls where relevant to the input.
 
 If inspection transforms an input, retain the source hash and validate the final bytes separately. Bind the pass and approval to the exact bytes used for execution. Reject missing or mismatched hashes before estimation and recheck before dispatch.
 
+### External skills
+
+Apply this K10 example when a repository discovers, updates or resumes work with third-party skills. An agent may follow instructions embedded in a popular listing and run a bundled script ([JFrog case study](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)). Keep every candidate outside automatic discovery paths until review.
+
+1. **Isolate.** Inspect the entire package as read-only data in a bounded environment with no credentials, network access or host mounts. Do not load instructions into an agent, install dependencies or run hooks. Compare the source and file inventory with the last reviewed version. Keep unreadable files, unresolved dependencies and unreviewed changes in quarantine.
+2. **Verify.** Use a verifier maintained independently of the candidate. The inspector and independent approver use distinct Ed25519 keys. Both sign the same decision bound to the source `owner/repo`, full commit SHA, target path, digest covering every file, policy version, scope, expiry and approval ID. Manage trust records, public keys and revocations outside the candidate and its author's control. Reject substituted keys, stale policy, missing evidence or unavailable verification.
+3. **Decide.** Only a verified `ALLOW` for this exact package and use can proceed to cost estimation. Stop on `BLOCK` or `UNKNOWN`. Keep the single-use execution approval below separate. Before dispatch, including handoffs and restarts, recheck the immutable copy, scope, expiry and revocations. Reinspect changes and obtain fresh approvals. Stop if the executor cannot enforce the approved limits.
+4. **Respond.** On a new finding, suspend affected work, revoke trust in the version and preserve evidence privately. Identify previous runs and isolate exposed environments. If credentials may have leaked, have an authorized operator invalidate sessions and rotate credentials from a clean device. Reassess a previous version under the current policy before rollback.
+
+A signature authenticates a decision. Detection quality needs [independent testing](checklists/pr_review_checklist.md#外部スキルの導入と更新) in `Ultimate Loop`. Keep signing keys, private rules, thresholds, raw findings and private repository references out of public logs and PRs. Record a protected evidence reference on the existing job. For publication, use a separately signed report on releasable fixtures with the policy version, sample counts, misses, false positives, unknowns and verification instructions. Never publish a private receipt by editing out signed fields.
+
 ## Cost and consequence estimate
 
 After SECURITY_PASS, show the proposed limits and effects.
