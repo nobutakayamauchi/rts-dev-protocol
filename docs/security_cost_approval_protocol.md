@@ -72,6 +72,14 @@ Record a unique approval ID, approver, issue and expiration times, security resu
 
 Reject missing, expired, revoked, already consumed or mismatched approvals. Check and consume the approval atomically before dispatch. If dispatch status is uncertain, reconcile the original job before considering a new request. Never automatically resubmit. Publication and external writes each require their own explicit authorization.
 
+### Single-use permission for a local measurement
+
+This [review example](checklists/pr_review_checklist.md#単回実行の許可と再開) covers one local read and measurement. It grants no permission to fetch code, send data, publish or change the input.
+
+- Show the operator the action, target revision, input, scope, limits and expiry together. Require a separate human execution signature covering that request. In this example the permit lasts at most five minutes. The trusted executor applies only permissions allowed by both the permit and current policy. Reject any mismatch, stop order or revocation. Hold if the time, policy or ledger cannot be verified.
+- Give the intended operation a stable identity across retries and handoffs. All workers must share the same protected ledger. Atomically claim both the approval ID and the operation, then commit before starting. Changing the approval ID alone cannot authorize a duplicate.
+- A crash after consumption can leave zero confirmed starts. Keep the permit spent, preserve the job reference and reconcile the outcome before any further action. Never initialize a replacement ledger or restore an older copy to retry.
+
 ## Execution
 
 The executor must enforce the approved bounds. Stop if enforcement is unavailable.
