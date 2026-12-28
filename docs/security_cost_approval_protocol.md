@@ -66,6 +66,8 @@ Limit execution to one task with bounded runtime and input, no automatic retry a
 
 When [comparing service providers](checklists/pr_review_checklist.md#接続先を替えても同じ仕事ができるか), check permitted access, retention, output quality and freshness before ranking by cost. Record the applicable terms and price version, effective date, tier, quota scope and window, usage already shared across callers, and units per operation. Count failed attempts against quotas where required, even when they incur no charge. Recheck these assumptions before dispatch. A quote neither reserves capacity nor authorizes a switch.
 
+[Provider loss](checklists/pr_review_checklist.md#事業者やアカウントが停止したとき) can remove the original receipt as well as the service. Keep an independently readable checkpoint. A pause flag only reduces access. Removing it cannot approve an old operation. Require evidence of the previous outcome before proposing another attempt.
+
 ## Approval
 
 An authorized human approves one specific execution. Review of a design, a PR merge, a project decision, passing tests or a previous run cannot authorize it. A project decision ID may link the records but cannot substitute for the execution approval.
